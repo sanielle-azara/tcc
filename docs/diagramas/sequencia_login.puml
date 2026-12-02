@@ -27,7 +27,7 @@ skinparam noteBorderColor #b8a03a
 autonumber
 hide footbox
 
-actor "Profissional" as U
+actor "Psicopedagogo" as U
 participant "Frontend\n(React + Axios)" as F
 participant "Middleware\nauthenticate" as M
 participant "API\n(Express)" as A
@@ -44,16 +44,20 @@ A -> DB : grava refresh token\n(refresh_tokens)
 A -> DB : registra LOGIN (audit_logs)
 A --> F : 200 { accessToken, refreshToken, user }
 F -> F : salva tokens no localStorage
+F --> U : exibe o dashboard
 
 == Requisição autenticada ==
+U -> F : acessa a lista de aprendentes
 F -> M : GET /api/aprendentes\nAuthorization: Bearer <access token>
 M -> M : jwt.verify(token)
 M -> DB : busca usuário (sub) e confere status
 M -> A : req.user = { id, role }
 A -> DB : consulta com filtro de titularidade
 A --> F : 200 { dados }
+F --> U : exibe a lista de aprendentes
 
 == Access token expirado ==
+U -> F : acessa a lista de aprendentes
 F -> M : GET /api/aprendentes (token expirado)
 M --> F : 401 Token expirado
 note right of F
@@ -69,9 +73,11 @@ A --> F : 200 { accessToken, refreshToken }
 F -> F : substitui tokens no localStorage
 F -> M : repete GET /api/aprendentes\ncom o novo access token
 M --> F : 200 { dados }
+F --> U : exibe a lista de aprendentes
 
 alt refresh token inválido, revogado ou expirado
   A --> F : 401
   F -> F : remove tokens e redireciona para /login
+  F --> U : exibe a tela de login
 end
 @enduml

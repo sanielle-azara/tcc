@@ -16,21 +16,24 @@ O Quadro~\ref{qua:atendimento_requisitos_funcionais} apresenta o atendimento de 
 \hline
 \textbf{Req.} & \textbf{Descrição resumida} & \textbf{Situação} & \textbf{Observação} \\
 \hline
-RF01 & Cadastro e autenticação de usuários & Atendido & Seções~\ref{sec:backend}, \ref{sec:frontend} \\ \hline
-RF02 & Controle de acesso por perfil & Atendido & Seções~\ref{sec:backend}, \ref{sec:seguranca} \\ \hline
-RF03 & Cadastro, edição e consulta de aprendentes & Atendido & Seções~\ref{sec:backend}, \ref{sec:frontend} \\ \hline
-RF04 & Restrição de visibilidade de aprendentes por responsável, sem exceção para o administrador & Atendido & Seções~\ref{sec:backend}, \ref{sec:separacao_admin} \\ \hline
-RF05 & Registro de informações do processo avaliativo & Atendido & Seções~\ref{sec:backend}, \ref{sec:aplicacoes} \\ \hline
-RF06 & Cadastro e gerenciamento de instrumentos avaliativos & Atendido & Seções~\ref{sec:backend}, \ref{sec:instrumentos} \\ \hline
-RF07 & Restrição de visibilidade de instrumentos por autor & Atendido & Seções~\ref{sec:backend}, \ref{sec:seguranca} \\ \hline
-RF08 & Gerenciamento de versões dos instrumentos & Atendido & Seção~\ref{sec:instrumentos} \\ \hline
-RF09 & Registro de adaptações nos instrumentos & Parcial\-mente atendido & Adaptações registradas via versionamento automático; ausência de campo para justificativa textual (Seção~\ref{sec:instrumentos}) \\ \hline
-RF10 & Vinculação de instrumento a aprendente & Atendido & Seção~\ref{sec:aplicacoes} \\ \hline
-RF11 & Registro de resultados e observações das aplicações & Atendido & Seção~\ref{sec:aplicacoes} \\ \hline
-RF12 & Consulta ao histórico de avaliações do aprendente & Parcial\-mente atendido & Histórico de registros textuais disponível; aplicações e relatórios não integrados à página individual do aprendente (Seção~\ref{sec:aplicacoes}) \\ \hline
-RF13 & Elaboração e armazenamento de relatórios & Atendido & Seção~\ref{sec:relatorios} \\ \hline
-RF14 & Geração de relatórios em PDF & Atendido & Implementado via função de impressão do navegador, sem geração no servidor (Seção~\ref{sec:relatorios}) \\ \hline
-RF15 & Autoria e temporalidade nos registros & Atendido & Seções~\ref{sec:modelagem}, \ref{sec:backend} \\ \hline
+RF01 & Autocadastro de usuário & Atendido & Seções~\ref{sec:frontend}, \ref{sec:separacao_admin} \\ \hline
+RF02 & Autenticação com e-mail e senha & Atendido & Seção~\ref{sec:backend} \\ \hline
+RF03 & Recuperação e alteração de senha & Atendido & Seção~\ref{sec:backend} \\ \hline
+RF04 & Diferenciação das funcionalidades por perfil & Atendido & Seções~\ref{sec:backend}, \ref{sec:seguranca} \\ \hline
+RF05 & Gerenciamento de contas pelo administrador & Atendido & Seções~\ref{sec:frontend}, \ref{sec:separacao_admin} \\ \hline
+RF06 & Cadastro, edição, consulta e exclusão de aprendentes & Atendido & Seções~\ref{sec:backend}, \ref{sec:frontend} \\ \hline
+RF07 & Acesso aos aprendentes restrito ao responsável, sem exceção para o administrador & Atendido & Seções~\ref{sec:backend}, \ref{sec:separacao_admin} \\ \hline
+RF08 & Registro do histórico de acompanhamento do aprendente & Atendido & Seções~\ref{sec:frontend}, \ref{sec:telas} \\ \hline
+RF09 & Criação e edição de instrumentos e de suas questões & Atendido & Seções~\ref{sec:backend}, \ref{sec:instrumentos} \\ \hline
+RF10 & Acesso aos instrumentos restrito ao autor & Atendido & Seções~\ref{sec:backend}, \ref{sec:seguranca} \\ \hline
+RF11 & Consulta e navegação entre versões dos instrumentos & Atendido & Seção~\ref{sec:instrumentos} \\ \hline
+RF12 & Versionamento automático dos instrumentos & Atendido & Seção~\ref{sec:instrumentos} \\ \hline
+RF13 & Criação de aplicação vinculando instrumento e aprendente & Atendido & Seção~\ref{sec:aplicacoes} \\ \hline
+RF14 & Registro de respostas, salvamento parcial e finalização da aplicação & Atendido & Seção~\ref{sec:aplicacoes} \\ \hline
+RF15 & Consulta, a partir do aprendente, ao histórico, às aplicações e aos relatórios & Parcial\-mente atendido & Histórico de registros textuais disponível; aplicações e relatórios não integrados à página individual do aprendente (Seção~\ref{sec:aplicacoes}) \\ \hline
+RF16 & Elaboração, edição e armazenamento de relatórios & Atendido & Seção~\ref{sec:relatorios} \\ \hline
+RF17 & Impressão e exportação do relatório em PDF & Atendido & Implementado via função de impressão do navegador, sem geração no servidor (Seção~\ref{sec:relatorios}) \\ \hline
+RF18 & Consulta ao registro de auditoria conforme o perfil & Atendido & Seções~\ref{sec:auditoria}, \ref{sec:separacao_admin} \\ \hline
 \end{tabular}
 \fonte{Elaborado pela autora (2026).}
 \label{qua:atendimento_requisitos_funcionais}
@@ -62,7 +65,7 @@ RNF11 & Ausência de violações WCAG 2.2 (A e AA) detectáveis pelo axe-core & 
 \label{qua:atendimento_requisitos_nao_funcionais}
 \end{quadro}
 
-Dos quinze requisitos funcionais, treze foram plenamente atendidos e dois (RF09 e RF12), parcialmente. Dos onze requisitos não funcionais, dez foram atendidos e um, o RNF03, foi parcialmente atendido. As ressalvas indicadas nos quadros são retomadas no Capítulo~\ref{capitulo7}.
+Dos dezoito requisitos funcionais, dezessete foram plenamente atendidos e um, o RF15, parcialmente. Dos onze requisitos não funcionais, dez foram atendidos e um, o RNF03, foi parcialmente atendido. As ressalvas indicadas nos quadros são retomadas no Capítulo~\ref{capitulo7}.
 
 \section{Testes e avaliações}\label{sec:testes}
 

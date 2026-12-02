@@ -50,15 +50,24 @@ Versionamento & Git, GitHub & Controle de versão do código-fonte \\ \hline
 
 \section{Referenciais Documentais e Instrumentos Psicopedagógicos}
 
-A definição dos requisitos e da organização dos módulos também se apoiou na análise de instrumentos e documentos usados na avaliação do desenvolvimento infantil e na prática psicopedagógica:
+A definição dos requisitos e da organização dos módulos também se apoiou na análise de instrumentos e documentos usados na avaliação do desenvolvimento infantil e na prática psicopedagógica, apresentados no Quadro~\ref{qua:referenciais}.
 
-\begin{itemize}
-    \item Inventário Portage Operacionalizado \cite{PORTAGE_2018};
-    \item IDADI, Inventário Dimensional de Avaliação do Desenvolvimento Infantil \cite{IDADI_2020};
-    \item Denver II, teste de triagem do desenvolvimento \cite{DENVER_2018};
-    \item PRELEC, Protocolo de Avaliação dos Pré-Requisitos para Leitura, Escrita e Compreensão \cite{PRELEC_2024};
-    \item Diretrizes da Base Nacional Comum Curricular pertinentes ao desenvolvimento infantil \cite{bncc2017}.
-\end{itemize}
+\begin{quadro}[H]
+\centering
+\footnotesize
+\caption{Instrumentos e documentos analisados}
+\begin{tabular}{|p{5.2cm}|p{3.6cm}|p{5.4cm}|}
+\hline
+\textbf{Instrumento ou documento} & \textbf{Natureza} & \textbf{Aspecto observado para o sistema} \\ \hline
+Inventário Portage Operacionalizado \cite{PORTAGE_2018} & Inventário de comportamentos por área do desenvolvimento & Itens organizados por área e faixa etária, com registro da presença ou ausência de cada comportamento \\ \hline
+IDADI -- Inventário Dimensional de Avaliação do Desenvolvimento Infantil \cite{IDADI_2020} & Inventário por domínios do desenvolvimento & Itens agrupados por dimensão, com respostas em escala \\ \hline
+Denver II \cite{DENVER_2018} & Teste de triagem do desenvolvimento & Itens por faixa etária, com registro do desempenho observado em categorias predefinidas \\ \hline
+PRELEC -- Protocolo de Avaliação dos Pré-Requisitos para Leitura, Escrita e Compreensão \cite{PRELEC_2024} & Protocolo de avaliação de pré-requisitos da alfabetização & Tarefas que combinam registro do desempenho e observações qualitativas \\ \hline
+Base Nacional Comum Curricular -- Educação Infantil \cite{bncc2017} & Documento curricular normativo & Campos de experiência e objetivos de aprendizagem que orientam as dimensões avaliadas \\ \hline
+\end{tabular}
+\fonte{Elaborado pela autora (2026), com base nos documentos citados.}
+\label{qua:referenciais}
+\end{quadro}
 
 A leitura desses materiais permitiu identificar as dimensões do desenvolvimento mais avaliadas, os tipos de tarefa e os formatos de registro usados na prática, o que orientou a definição dos tipos de questão aceitos pelo sistema.
 
@@ -97,7 +106,7 @@ A entrevista foi realizada antes do desenvolvimento do sistema, com o objetivo d
 
 A síntese das respostas mostrou que a profissional utiliza planilhas e documentos de texto para organizar os registros dos aprendentes, sem integração entre as informações de diferentes atendimentos. Relatou dificuldade em localizar registros anteriores e em manter o histórico longitudinal dos aprendentes de forma organizada. Em relação aos instrumentos, destacou que costuma adaptar protocolos existentes conforme as características de cada criança, e que não possui forma sistematizada de registrar essas adaptações nem de retomar versões anteriores. Quanto aos relatórios, apontou a necessidade de um documento que reúna os dados da avaliação e permita o registro das conclusões profissionais, sem impor uma estrutura rígida que desconsidere o caráter interpretativo do processo. Também mencionou a importância de que o sistema respeite o sigilo das informações, restringindo o acesso dos dados de cada criança ao profissional responsável pelo atendimento.
 
-Essas informações orientaram a definição dos requisitos funcionais RF03, RF04, RF06, RF07, RF08, RF09, RF12 e RF13, bem como os requisitos não funcionais RNF02, RNF03 e RNF05, descritos na Seção~\ref{sec:requisitos}.
+Essas informações orientaram a definição dos requisitos funcionais RF06, RF07, RF09, RF10, RF11, RF12, RF15 e RF16, bem como os requisitos não funcionais RNF02, RNF03 e RNF05, descritos na Seção~\ref{sec:requisitos}.
 
 Depois da implementação, foi aplicado um questionário a profissionais da psicopedagogia para avaliar a adequação do sistema ao processo avaliativo, conforme descrito na Seção~\ref{sec:avaliacao_usuarios}.
 

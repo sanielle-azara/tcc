@@ -1,5 +1,5 @@
 @startuml casos_de_uso
-' Diagrama de casos de uso do sistema (Seção de requisitos do TCC).
+' Diagrama geral de casos de uso do sistema (Seção de requisitos do TCC).
 ' Gerar PNG: docker run --rm -v "$PWD/docs/diagramas:/data" plantuml/plantuml -tpng /data/casos_de_uso.puml
 left to right direction
 skinparam dpi 200
@@ -22,49 +22,60 @@ skinparam rectangle {
   FontColor #2e5d8a
 }
 
+' Ator abstrato: reúne os casos de uso comuns aos dois perfis.
+actor "Usuário" as U
 actor "Psicopedagogo" as P
 actor "Administrador" as A
-' O Administrador não herda os casos de uso do Psicopedagogo: por sigilo
-' profissional, não acessa aprendentes, aplicações nem relatórios.
+
+' Generalização de atores: Psicopedagogo e Administrador herdam de Usuário,
+' mas o Administrador NÃO é especialização do Psicopedagogo (sigilo profissional).
+U <|-- P
+U <|-- A
 
 rectangle "Sistema de apoio à avaliação psicopedagógica" {
-  usecase "Cadastrar-se\n(RF01)" as UC01
-  usecase "Autenticar-se\n(RF01)" as UC02
-  usecase "Recuperar ou alterar senha" as UC03
-  usecase "Gerenciar aprendentes\n(RF03, RF04)" as UC04
-  usecase "Registrar e consultar histórico\ndo aprendente (RF05, RF12)" as UC05
-  usecase "Gerenciar instrumentos\n(RF06, RF07)" as UC06
-  usecase "Versionar instrumento\n(RF08, RF09)" as UC07
-  usecase "Aplicar instrumento\n(RF10, RF11)" as UC08
-  usecase "Finalizar aplicação" as UC09
-  usecase "Elaborar relatório\n(RF13)" as UC10
-  usecase "Imprimir ou salvar\nem PDF (RF14)" as UC11
-  usecase "Consultar acessos aos\nseus aprendentes (RF15)" as UC12
-  usecase "Gerenciar usuários\n(RF02)" as UC13
-  usecase "Excluir instrumentos" as UC14
-  usecase "Consultar registro de auditoria\nsem valores clínicos (RF15)" as UC15
-  usecase "Transferir aprendentes\nentre profissionais (RF04)" as UC16
+  usecase "Autenticar-se" as UC_AUT
+  usecase "Recuperar senha" as UC_REC
+  usecase "Alterar senha" as UC_ALT
+  usecase "Consultar registro\nde auditoria" as UC_AUD
+
+  usecase "Cadastrar-se" as UC_CAD
+  usecase "Gerenciar aprendentes" as UC_APR
+  usecase "Registrar acompanhamento" as UC_HIS
+  usecase "Consultar histórico\ndo aprendente" as UC_CHI
+  usecase "Gerenciar instrumentos" as UC_INS
+  usecase "Gerar nova versão\ndo instrumento" as UC_VER
+  usecase "Consultar versões\ndo instrumento" as UC_CVE
+  usecase "Aplicar instrumento" as UC_APL
+  usecase "Finalizar aplicação" as UC_FIN
+  usecase "Elaborar relatório" as UC_REL
+  usecase "Exportar relatório\nem PDF" as UC_PDF
+
+  usecase "Gerenciar usuários" as UC_USR
+  usecase "Transferir aprendentes" as UC_TRA
+  usecase "Excluir instrumento" as UC_EXC
 }
 
-P --> UC01
-P --> UC02
-P --> UC03
-P --> UC04
-P --> UC05
-P --> UC06
-P --> UC08
-P --> UC10
-P --> UC12
+' Associações (linhas simples, sem seta)
+U -- UC_AUT
+U -- UC_REC
+U -- UC_ALT
+U -- UC_AUD
 
-A --> UC02
-A --> UC03
-A --> UC13
-A --> UC14
-A --> UC15
-A --> UC16
+P -- UC_CAD
+P -- UC_APR
+P -- UC_HIS
+P -- UC_CHI
+P -- UC_INS
+P -- UC_CVE
+P -- UC_APL
+P -- UC_REL
 
-UC06 ..> UC07 : <<include>>
-' Escrito no sentido inverso para que os casos base fiquem na coluna do ator
-UC08 <.. UC09 : <<extend>>
-UC10 <.. UC11 : <<extend>>
+A -- UC_USR
+A -- UC_TRA
+A -- UC_EXC
+
+' Extensões: comportamento opcional, executado apenas em determinadas condições
+UC_INS <.. UC_VER : <<extend>>
+UC_APL <.. UC_FIN : <<extend>>
+UC_REL <.. UC_PDF : <<extend>>
 @enduml

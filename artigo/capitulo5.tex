@@ -19,33 +19,36 @@ Os requisitos funcionais cobrem as etapas do processo avaliativo contempladas pe
 \hline
 \textbf{Código} & \textbf{Requisito funcional} \\
 \hline
-RF01 & Permitir o cadastro e a autenticação de usuários. \\ \hline
-RF02 & Permitir o controle de acesso às funcionalidades do sistema de acordo com o perfil do usuário. \\ \hline
-RF03 & Permitir o cadastro, edição e consulta dos dados dos aprendentes. \\ \hline
-RF04 & Restringir a visualização dos aprendentes e de seus registros clínicos ao psicopedagogo responsável por cada um deles, sem exceção para o perfil administrador, a quem cabe apenas transferir a responsabilidade entre profissionais. \\ \hline
-RF05 & Permitir o registro de informações relacionadas ao processo de avaliação. \\ \hline
-RF06 & Permitir o cadastro e gerenciamento dos instrumentos avaliativos. \\ \hline
-RF07 & Restringir a visualização dos instrumentos avaliativos ao psicopedagogo que os criou; o administrador pode consultá-los e excluí-los, mas não criá-los nem editá-los. \\ \hline
-RF08 & Permitir o gerenciamento de diferentes versões dos instrumentos. \\ \hline
-RF09 & Registrar adaptações realizadas nos instrumentos por meio de versionamento automático, preservando a versão anterior e associando-a às aplicações já realizadas. \\ \hline
-RF10 & Permitir vincular um instrumento a um aprendente durante um atendimento. \\ \hline
-RF11 & Permitir registrar os resultados e observações obtidos durante a aplicação dos instrumentos. \\ \hline
-RF12 & Permitir consultar o histórico de avaliações e registros de um aprendente. \\ \hline
-RF13 & Permitir elaborar e armazenar devolutivas e relatórios. \\ \hline
-RF14 & Permitir gerar relatórios em formato PDF. \\ \hline
-RF15 & Manter nos registros as informações de autoria e temporalidade necessárias para identificar quem criou cada dado e quando foi criado ou modificado. \\ \hline
+RF01 & O sistema deve permitir que o profissional crie sua própria conta de usuário. \\ \hline
+RF02 & O sistema deve permitir que o usuário se autentique com e-mail e senha. \\ \hline
+RF03 & O sistema deve permitir que o usuário recupere a senha por e-mail e altere a própria senha. \\ \hline
+RF04 & O sistema deve diferenciar as funcionalidades disponíveis aos perfis Administrador e Psicopedagogo. \\ \hline
+RF05 & O sistema deve permitir ao administrador cadastrar, editar, desativar e excluir contas de usuário. \\ \hline
+RF06 & O sistema deve permitir ao psicopedagogo cadastrar, editar, consultar e excluir aprendentes, com seus dados de identificação, do responsável e escolares. \\ \hline
+RF07 & O sistema deve restringir o acesso a cada aprendente e a seus registros clínicos ao psicopedagogo responsável, sem exceção para o administrador, a quem cabe apenas transferir a responsabilidade entre profissionais. \\ \hline
+RF08 & O sistema deve permitir registrar, no histórico de acompanhamento do aprendente, anotações datadas sobre o processo avaliativo, como entrevistas, anamnese, observações e encaminhamentos. \\ \hline
+RF09 & O sistema deve permitir ao psicopedagogo criar e editar instrumentos avaliativos, definindo nome, categoria, descrição, situação e questões, cada uma com tipo de resposta, obrigatoriedade e ordem. \\ \hline
+RF10 & O sistema deve restringir o acesso a cada instrumento ao psicopedagogo que o criou; o administrador pode consultá-lo e excluí-lo, mas não criá-lo nem editá-lo. \\ \hline
+RF11 & O sistema deve permitir consultar as versões de um instrumento, identificando o número de cada versão e navegando entre a versão de origem e as versões derivadas. \\ \hline
+RF12 & O sistema deve gerar automaticamente uma nova versão quando as questões de um instrumento já aplicado forem alteradas, preservando a versão anterior vinculada às aplicações realizadas. \\ \hline
+RF13 & O sistema deve permitir criar uma aplicação que vincule um instrumento ativo a um aprendente, com a respectiva data. \\ \hline
+RF14 & O sistema deve permitir registrar as respostas e as observações de uma aplicação, salvar o preenchimento parcial e finalizá-la, bloqueando a edição das respostas. \\ \hline
+RF15 & O sistema deve permitir consultar, a partir do aprendente, seu histórico de acompanhamento, as aplicações realizadas e os relatórios correspondentes. \\ \hline
+RF16 & O sistema deve permitir elaborar, editar e armazenar o relatório de uma aplicação finalizada, com a conclusão e as observações do profissional. \\ \hline
+RF17 & O sistema deve permitir imprimir o relatório ou salvá-lo em formato PDF. \\ \hline
+RF18 & O sistema deve permitir consultar o registro de auditoria: ao psicopedagogo, as operações sobre os seus aprendentes, com os valores registrados; ao administrador, as operações de todo o sistema, sem os valores dos dados clínicos. \\ \hline
 \end{tabular}
 \fonte{Elaborado pela autora (2026).}
 \label{qua:requisitos_funcionais}
 \end{quadro}
 
-A Figura~\ref{fig:casos_de_uso} apresenta o diagrama de casos de uso da UML \cite{omg2017_uml}. Os dois atores compartilham apenas a autenticação e a recuperação de senha. O Administrador não é uma especialização do Psicopedagogo e não herda seus casos de uso: gerencia usuários, transfere aprendentes entre profissionais, exclui instrumentos e consulta o registro de auditoria sem os valores dos dados clínicos (Seção~\ref{sec:separacao_admin}). O autocadastro, disponível na tela de login, é discutido na mesma seção.
+A Figura~\ref{fig:casos_de_uso} apresenta o diagrama geral de casos de uso do sistema, elaborado segundo a notação da UML \cite{omg2017_uml}. Os casos de uso comuns aos dois perfis (autenticar-se, recuperar e alterar a senha e consultar o registro de auditoria) estão associados ao ator abstrato Usuário, do qual o Psicopedagogo e o Administrador são especializações. O Administrador, porém, não é uma especialização do Psicopedagogo e não herda seus casos de uso: gerencia usuários, transfere aprendentes entre profissionais e exclui instrumentos. A consulta ao registro de auditoria, embora comum aos dois, tem alcance distinto: o psicopedagogo vê as operações sobre os seus aprendentes, com os valores registrados, e o administrador vê as de todo o sistema, sem os valores dos dados clínicos (Seção~\ref{sec:separacao_admin}). As relações de extensão (\textit{extend}) indicam comportamentos que ocorrem apenas em determinadas condições: a geração de uma nova versão, quando se alteram as questões de um instrumento já aplicado; a finalização da aplicação, quando o profissional a conclui; e a exportação em PDF, quando solicitada. O autocadastro, disponível na tela de \textit{login}, é discutido na Seção~\ref{sec:separacao_admin}.
 
 \begin{figure}[H]
     \centering
-    \caption{Diagrama de casos de uso do sistema}
+    \caption{Diagrama geral de casos de uso do sistema}
     \label{fig:casos_de_uso}
-    \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{casos_de_uso.png}
+    \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio,frame]{casos_de_uso.png}
     \fonte{Elaborado pela autora (2026).}
 \end{figure}
 
@@ -99,7 +102,7 @@ A Figura~\ref{fig:arquitetura_geral_do_sistema} resume a arquitetura e indica ta
     \centering
     \caption{Arquitetura geral do sistema}
     \label{fig:arquitetura_geral_do_sistema}
-    \includegraphics[width=\textwidth,height=0.7\textheight,keepaspectratio]{arquitetura_sistema.png}
+    \includegraphics[width=\textwidth,height=0.7\textheight,keepaspectratio,frame]{arquitetura_sistema.png}
     \fonte{Elaborado pela autora (2026).}
 \end{figure}
 
@@ -124,7 +127,7 @@ A primeira parte reúne os usuários e a autenticação (\textit{users}, \textit
     \centering
     \caption{Diagrama Entidade-Relacionamento do sistema (parte 1): usuários, aprendentes e auditoria}
     \label{fig:der_parte1}
-    \includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{der_parte1.png}
+    \includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio,frame]{der_parte1.png}
     \fonte{Elaborado pela autora (2026).}
 \end{figure}
 
@@ -134,7 +137,7 @@ Na Figura~\ref{fig:der_parte2}, as entidades \textit{users} e \textit{aprendente
     \centering
     \caption{Diagrama Entidade-Relacionamento do sistema (parte 2): instrumentos, aplicações e relatórios}
     \label{fig:der_parte2}
-    \includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{der_parte2.png}
+    \includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio,frame]{der_parte2.png}
     \fonte{Elaborado pela autora (2026).}
 \end{figure}
 
@@ -179,17 +182,17 @@ No \textit{frontend}, os \textit{tokens} são armazenados no \textit{localStorag
 
 O \textit{refresh token} é rotacionado a cada uso: o anterior é revogado no banco de dados e um novo é emitido. Ele é armazenado em texto plano na tabela \textit{refresh\_tokens}, e não como \textit{hash}, o que é outra limitação reconhecida. No \textit{logout}, o \textit{token} é revogado imediatamente, e na redefinição de senha todos os \textit{refresh tokens} ativos do usuário são revogados em uma única transação, encerrando sessões abertas em outros dispositivos.
 
-A Figura~\ref{fig:sequencia_login} apresenta, em um diagrama de sequência da UML \cite{omg2017_uml}, as três situações do ciclo de autenticação. No \textit{login} (passos 1 a 10), a API confere a senha com o bcrypt, emite os dois \textit{tokens}, grava o \textit{refresh token} e registra o acesso na auditoria. Nas requisições seguintes (passos 11 a 16), o \textit{middleware} \textit{authenticate} valida o \textit{access token} enviado no cabeçalho \textit{Authorization}, confere se o usuário continua ativo e disponibiliza seu identificador e perfil aos serviços, que aplicam o filtro de titularidade.
+A Figura~\ref{fig:sequencia_login} apresenta, em um diagrama de sequência da UML \cite{omg2017_uml}, as três situações do ciclo de autenticação. No \textit{login} (passos 1 a 11), o psicopedagogo informa suas credenciais, a API confere a senha com o bcrypt, emite os dois \textit{tokens}, grava o \textit{refresh token} e registra o acesso na auditoria, e o \textit{frontend} exibe o \textit{dashboard}. Nas requisições seguintes (passos 12 a 19), iniciadas por uma ação do psicopedagogo, como acessar a lista de aprendentes, o \textit{middleware} \textit{authenticate} valida o \textit{access token} enviado no cabeçalho \textit{Authorization}, confere se o usuário continua ativo e disponibiliza seu identificador e perfil aos serviços, que aplicam o filtro de titularidade antes de os dados serem exibidos.
 
 \begin{figure}[H]
     \centering
     \caption{Diagrama de sequência da autenticação com \textit{access token} e \textit{refresh token}}
     \label{fig:sequencia_login}
-    \includegraphics[width=0.92\textwidth,height=0.78\textheight,keepaspectratio]{sequencia_login.png}
+    \includegraphics[width=0.92\textwidth,height=0.78\textheight,keepaspectratio,frame]{sequencia_login.png}
     \fonte{Elaborado pela autora (2026).}
 \end{figure}
 
-Quando o \textit{access token} expira (passos 17 a 27), a API responde com HTTP 401, e um interceptador do Axios no \textit{frontend} solicita automaticamente um novo par de \textit{tokens} à rota \textit{/api/auth/refresh}, repetindo a requisição original sem que o usuário perceba. Esse interceptador é executado uma única vez por requisição; se a renovação falhar, porque o \textit{refresh token} foi revogado ou expirou, os \textit{tokens} são removidos e o usuário é redirecionado para a tela de login (passos 28 e 29).
+Quando o \textit{access token} expira (passos 20 a 32), a API responde com HTTP 401, e um interceptador do Axios no \textit{frontend} solicita automaticamente um novo par de \textit{tokens} à rota \textit{/api/auth/refresh}, repetindo a requisição original sem que o usuário perceba. Esse interceptador é executado uma única vez por requisição; se a renovação falhar, porque o \textit{refresh token} foi revogado ou expirou, os \textit{tokens} são removidos e o usuário é redirecionado para a tela de 	extit{login} (passos 33 a 35).
 
 A recuperação de senha utiliza um \textit{token} gerado com \texttt{crypto.randomBytes(32)}, com validade de 1 hora. O link de redefinição é enviado por e-mail por meio do Nodemailer, configurado com servidor SMTP definido em variáveis de ambiente. Depois de usado, o \textit{token} é marcado como utilizado, o que impede sua reutilização.
 
@@ -197,62 +200,15 @@ Contra ataques de força bruta e abuso da API, o \textit{backend} aplica limita�
 
 O \textit{backend} contempla os perfis \textit{ADMIN} e \textit{PSICOPEDAGOGO}, com controle de acesso por perfil aplicado pelo \textit{middleware} \textit{authorize} nas rotas que exigem permissão específica, na forma de um controle de acesso baseado em papéis \cite{sandhu1996_rbac}. Como esse modelo não expressa restrições que dependem do registro acessado, o sistema o complementa com uma restrição baseada em um atributo do recurso, a titularidade, à maneira do controle de acesso baseado em atributos \cite{hu2014_abac}: aprendentes e instrumentos são vinculados ao usuário que os criou, e aplicações e relatórios seguem a titularidade do aprendente a que pertencem. As operações de leitura e escrita alcançam somente os registros pertencentes ao usuário autenticado. A combinação dos dois mecanismos é discutida na Seção~\ref{sec:seguranca}.
 
-O Código~\ref{cod:authorize} apresenta o \textit{middleware} \textit{authorize} e seu uso em dois módulos: nas rotas de usuários, restritas ao \textit{ADMIN}, e nas de aprendentes, restritas ao \textit{PSICOPEDAGOGO} em todas as operações, inclusive nas de leitura. A função recebe a lista de perfis autorizados e devolve um \textit{middleware} do Express, que é executado depois do \textit{authenticate} e, portanto, já encontra em \textit{req.user} o usuário validado a partir do \textit{token}. A distinção entre as duas respostas de erro segue a semântica do HTTP: 401 indica que a requisição não está autenticada, e 403, que o usuário está autenticado mas não possui o perfil exigido.
+O Código~\ref{cod:authorize}, no Apêndice~\ref{apendice:codigos}, apresenta o \textit{middleware} \textit{authorize} e seu uso em dois módulos: nas rotas de usuários, restritas ao \textit{ADMIN}, e nas de aprendentes, restritas ao \textit{PSICOPEDAGOGO} em todas as operações, inclusive nas de leitura. A função recebe a lista de perfis autorizados e devolve um \textit{middleware} do Express, que é executado depois do \textit{authenticate} e, portanto, já encontra em \textit{req.user} o usuário validado a partir do \textit{token}. A distinção entre as duas respostas de erro segue a semântica do HTTP: 401 indica que a requisição não está autenticada, e 403, que o usuário está autenticado mas não possui o perfil exigido.
 
-\begin{lstlisting}[caption={Middleware \textit{authorize} e sua aplicação nas rotas de usuários e de aprendentes},label={cod:authorize}]
-// apps/backend/src/middlewares/auth.middleware.js
-const authorize = (...roles) => {
-  return (req, res, next) => {
-    if (!req.user) {
-      return res.status(401).json({ success: false, message: 'Não autenticado' });
-    }
-    if (!roles.includes(req.user.role)) {
-      return res.status(403).json({ success: false, message: 'Acesso negado' });
-    }
-    next();
-  };
-};
-
-// apps/backend/src/modules/users/users.routes.js
-router.use(authenticate);
-router.get('/', authorize('ADMIN'), controller.list);
-router.post('/', authorize('ADMIN'), validate(createUserSchema), controller.create);
-router.delete('/:id', authorize('ADMIN'), controller.remove);
-
-// apps/backend/src/modules/aprendentes/aprendentes.routes.js
-// Dados clínicos: somente o psicopedagogo, inclusive para leitura
-router.use(authenticate, authorize('PSICOPEDAGOGO'));
-router.get('/', controller.list);
-router.get('/:id', controller.findById);
-\end{lstlisting}
-\fonte{Elaborado pela autora (2026).}
 
 \subsection{Filtro de titularidade}\label{sec:titularidade}
 
 A visibilidade dos aprendentes é controlada pelo campo \textit{responsavelId}, preenchido automaticamente com o identificador do usuário autenticado no momento do cadastro. Nas operações de listagem, consulta, alteração e exclusão, a camada de serviço aplica um filtro que restringe os resultados ao usuário responsável, sem exceção por perfil.
 
-O Código~\ref{cod:titularidade} mostra como essa regra é implementada. Cada serviço define uma função \textit{ownerFilter}, que devolve uma condição combinada à cláusula \textit{where} das consultas do Prisma. O filtro não depende do perfil: como as rotas clínicas já recusam o \textit{ADMIN}, ele atua como segunda barreira, de modo que um erro na configuração de uma rota não basta para expor registros de outro profissional. No caso dos relatórios, a condição percorre as relações até o aprendente, de modo que a titularidade é herdada do responsável pela criança, e não de quem redigiu o relatório. Como o filtro faz parte da própria consulta, um registro de outro profissional não é encontrado e a API responde com HTTP 404, sem revelar que o registro existe.
+O Código~\ref{cod:titularidade}, também no Apêndice~\ref{apendice:codigos}, mostra como essa regra é implementada. Cada serviço define uma função \textit{ownerFilter}, que devolve uma condição combinada à cláusula \textit{where} das consultas do Prisma. O filtro não depende do perfil: como as rotas clínicas já recusam o \textit{ADMIN}, ele atua como segunda barreira, de modo que um erro na configuração de uma rota não basta para expor registros de outro profissional. No caso dos relatórios, a condição percorre as relações até o aprendente, de modo que a titularidade é herdada do responsável pela criança, e não de quem redigiu o relatório. Como o filtro faz parte da própria consulta, um registro de outro profissional não é encontrado e a API responde com HTTP 404, sem revelar que o registro existe.
 
-\begin{lstlisting}[caption={Filtro de titularidade aplicado nas consultas de aprendentes e relatórios},label={cod:titularidade}]
-// apps/backend/src/modules/aprendentes/aprendentes.service.js
-const ownerFilter = (userId) => ({ responsavelId: userId });
-
-const findById = async (id, userId) => {
-  const where = { id, deletedAt: null, ...ownerFilter(userId) };
-  const item = await prisma.aprendente.findFirst({ where /* , include: ... */ });
-  if (!item) throw Object.assign(new Error('Aprendente não encontrado'), { status: 404 });
-  return item;
-};
-
-// apps/backend/src/modules/relatorios/relatorios.service.js
-// A titularidade do relatório segue a do aprendente da aplicação
-const ownerFilter = (userId) =>
-  ({ aplicacao: { aprendente: { responsavelId: userId } } });
-
-// No controlador, o usuário vem do token validado pelo middleware
-const item = await service.findById(req.params.id, req.user.id);
-\end{lstlisting}
-\fonte{Elaborado pela autora (2026).}
 
 A visibilidade dos instrumentos segue o mesmo princípio, pelo campo \textit{autorId}; a manutenção da titularidade entre versões é tratada na Seção~\ref{sec:instrumentos}. O \textit{dashboard} (\textit{GET /api/dashboard}) aplica os mesmos filtros nas contagens que apresenta ao psicopedagogo.
 
@@ -321,7 +277,7 @@ A Figura~\ref{fig:tela_login} mostra a tela de \textit{login}, que, junto com as
     \centering
     \caption{Tela de \textit{login}}
     \label{fig:tela_login}
-    \includegraphics[width=0.70\textwidth]{tela_login.png}
+    \includegraphics[width=0.70\textwidth,frame]{tela_login.png}
     \fonte{Elaborado pela autora (2026).}
 \end{figure}
 
@@ -331,7 +287,7 @@ Após a autenticação, o usuário é direcionado ao \textit{dashboard} (Figura~
     \centering
     \caption{\textit{Dashboard} do perfil psicopedagogo}
     \label{fig:tela_dashboard}
-    \includegraphics[width=\textwidth]{tela_dashboard.png}
+    \includegraphics[width=\textwidth,frame]{tela_dashboard.png}
     \fonte{Elaborado pela autora (2026).}
 \end{figure}
 
@@ -341,7 +297,7 @@ O cadastro de aprendentes (Figura~\ref{fig:tela_aprendente_form}) organiza os ca
     \centering
     \caption{Formulário de cadastro e edição de aprendente}
     \label{fig:tela_aprendente_form}
-    \includegraphics[width=\textwidth]{tela_aprendente_form.png}
+    \includegraphics[width=\textwidth,frame]{tela_aprendente_form.png}
     \fonte{Elaborado pela autora (2026).}
 \end{figure}
 
@@ -351,7 +307,7 @@ A página de detalhe do aprendente (Figura~\ref{fig:tela_aprendente_detalhe}) re
     \centering
     \caption{Página de detalhe do aprendente, com as abas de dados cadastrais, histórico e registro de acessos}
     \label{fig:tela_aprendente_detalhe}
-    \includegraphics[width=\textwidth]{tela_aprendente_detalhe.png}
+    \includegraphics[width=\textwidth,frame]{tela_aprendente_detalhe.png}
     \fonte{Elaborado pela autora (2026).}
 \end{figure}
 
@@ -361,17 +317,17 @@ O editor de instrumentos (Figura~\ref{fig:tela_instrumento_editor}) permite defi
     \centering
     \caption{Editor de instrumento avaliativo, com o aviso de criação de nova versão}
     \label{fig:tela_instrumento_editor}
-    \includegraphics[width=\textwidth]{tela_instrumento_editor.png}
+    \includegraphics[width=\textwidth,frame]{tela_instrumento_editor.png}
     \fonte{Elaborado pela autora (2026).}
 \end{figure}
 
-A Figura~\ref{fig:tela_aplicacao} mostra a tela de aplicação de um instrumento a um aprendente. Cada pergunta é apresentada com o componente de entrada correspondente ao seu tipo: campo de texto, botões de opção, sim/não ou campo numérico. Os três botões ao final correspondem aos estados da aplicação: as respostas podem ser salvas como rascunho ou como progresso normal e retomadas depois, e a finalização verifica o preenchimento das perguntas obrigatórias e bloqueia a edição das respostas, conforme descrito na Seção~\ref{sec:aplicacoes}.
+A Figura~\ref{fig:tela_aplicacao} representa a tela de aplicação de um instrumento a um aprendente. Cada pergunta é apresentada com o componente de entrada correspondente ao seu tipo: campo de texto, botões de opção, sim/não ou campo numérico. Os três botões ao final correspondem aos estados da aplicação: as respostas podem ser salvas como rascunho ou como progresso normal e retomadas depois, e a finalização verifica o preenchimento das perguntas obrigatórias e bloqueia a edição das respostas, conforme descrito na Seção~\ref{sec:aplicacoes}.
 
 \begin{figure}[H]
     \centering
     \caption{Tela de aplicação de um instrumento, com perguntas de tipos diferentes}
     \label{fig:tela_aplicacao}
-    \includegraphics[width=\textwidth]{tela_aplicacao.png}
+    \includegraphics[width=\textwidth,frame]{tela_aplicacao.png}
     \fonte{Elaborado pela autora (2026).}
 \end{figure}
 
@@ -381,7 +337,7 @@ Por fim, a Figura~\ref{fig:tela_relatorio_impresso} apresenta o relatório na fo
     \centering
     \caption{Relatório de avaliação psicopedagógica no formato de impressão}
     \label{fig:tela_relatorio_impresso}
-    \includegraphics[width=0.85\textwidth,height=0.80\textheight,keepaspectratio]{tela_relatorio_impresso.png}
+    \includegraphics[width=0.85\textwidth,height=0.80\textheight,keepaspectratio,frame]{tela_relatorio_impresso.png}
     \fonte{Elaborado pela autora (2026).}
 \end{figure}
 

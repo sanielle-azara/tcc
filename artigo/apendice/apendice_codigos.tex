@@ -1,0 +1,53 @@
+\chapter{Trechos do código-fonte}
+\label{apendice:codigos}
+
+Este apêndice reúne os trechos do código-fonte do \textit{backend} que implementam o controle de acesso descrito nas Seções~\ref{sec:backend} e~\ref{sec:titularidade}: o \textit{middleware} de autorização por perfil (Código~\ref{cod:authorize}) e o filtro de titularidade aplicado nas consultas ao banco de dados (Código~\ref{cod:titularidade}). Os trechos foram reduzidos às partes relevantes para a discussão, e o caminho de cada arquivo no repositório é indicado no comentário que o precede.
+
+\begin{lstlisting}[caption={Middleware \textit{authorize} e sua aplicação nas rotas de usuários e de aprendentes},label={cod:authorize}]
+// apps/backend/src/middlewares/auth.middleware.js
+const authorize = (...roles) => {
+  return (req, res, next) => {
+    if (!req.user) {
+      return res.status(401).json({ success: false, message: 'Não autenticado' });
+    }
+    if (!roles.includes(req.user.role)) {
+      return res.status(403).json({ success: false, message: 'Acesso negado' });
+    }
+    next();
+  };
+};
+
+// apps/backend/src/modules/users/users.routes.js
+router.use(authenticate);
+router.get('/', authorize('ADMIN'), controller.list);
+router.post('/', authorize('ADMIN'), validate(createUserSchema), controller.create);
+router.delete('/:id', authorize('ADMIN'), controller.remove);
+
+// apps/backend/src/modules/aprendentes/aprendentes.routes.js
+// Dados clínicos: somente o psicopedagogo, inclusive para leitura
+router.use(authenticate, authorize('PSICOPEDAGOGO'));
+router.get('/', controller.list);
+router.get('/:id', controller.findById);
+\end{lstlisting}
+\fonte{Elaborado pela autora (2026).}
+
+\begin{lstlisting}[caption={Filtro de titularidade aplicado nas consultas de aprendentes e relatórios},label={cod:titularidade}]
+// apps/backend/src/modules/aprendentes/aprendentes.service.js
+const ownerFilter = (userId) => ({ responsavelId: userId });
+
+const findById = async (id, userId) => {
+  const where = { id, deletedAt: null, ...ownerFilter(userId) };
+  const item = await prisma.aprendente.findFirst({ where /* , include: ... */ });
+  if (!item) throw Object.assign(new Error('Aprendente não encontrado'), { status: 404 });
+  return item;
+};
+
+// apps/backend/src/modules/relatorios/relatorios.service.js
+// A titularidade do relatório segue a do aprendente da aplicação
+const ownerFilter = (userId) =>
+  ({ aplicacao: { aprendente: { responsavelId: userId } } });
+
+// No controlador, o usuário vem do token validado pelo middleware
+const item = await service.findById(req.params.id, req.user.id);
+\end{lstlisting}
+\fonte{Elaborado pela autora (2026).}
